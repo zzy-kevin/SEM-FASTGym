@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sem-fastgym"
+version = "1.0.0"
+description = "SEM-FASTGym: Offline Gymnasium environment, benchmark baselines, and RL agent for SEM focus and astigmatism correction"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Kevin Zhang" },
+    { name = "Magnus Ma" },
+    { name = "Luke Menezes" },
+    { name = "Yutong Liu" },
+    { name = "Yin Zhu" },
+    { name = "Masha Stanko" },
+    { name = "Zhi Yi Wang" },
+    { name = "Dian Yu" },
+    { name = "Jane Howe" },
+    { name = "Jason Hattrick-Simpers" },
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "opencv-python>=4.8",
+    "matplotlib>=3.7",
+    "gymnasium>=0.29",
+]
+
+[project.urls]
+Homepage = "https://github.com/zzy-kevin/SEM-FASTGym"
+Repository = "https://github.com/zzy-kevin/SEM-FASTGym"
+Dataset = "https://doi.org/10.5281/zenodo.25042491"
+
+[project.optional-dependencies]
+agent = [
+    "stable-baselines3>=2.4",
+    "torch>=2.2",
+]
+deploy = [
+    "onnx>=1.15",
+    "onnxruntime>=1.17",
+]
+baselines = [
+    "scikit-learn>=1.3",
+    "torch>=2.2",
+    "mapfost>=4.3",
+]
+test = [
+    "pytest>=7.4",
+    "onnxruntime>=1.17",
+]
+dev = [
+    "sem-fastgym[agent,deploy,baselines,test]",
+]
+
+[tool.setuptools.packages.find]
+include = ["sem_fastgym*", "baselines*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "real_data: test requires the extracted SEM-FASTGym V1.0 dataset under data/sem_fastgym_v1",
+]

@@ -1,0 +1,298 @@
+{
+  "model_id": "plain47_64_64_32_all40",
+  "dataset": "SEM-FASTGym V1.0 (DOI: 10.5281/zenodo.25042491)",
+  "model": "final",
+  "observation_dim": 47,
+  "n_features": 2,
+  "feature_names": [
+    "steer_lmin_s2",
+    "polar_total"
+  ],
+  "action_set": "full13",
+  "n_actions": 13,
+  "stop_action": 0,
+  "expected_image_shape": [
+    388,
+    388
+  ],
+  "polar": {
+    "band_edges": [
+      6,
+      13,
+      29,
+      63
+    ],
+    "n_slices": 4,
+    "use_power": false,
+    "window": true,
+    "share_normalize": false,
+    "include_total": true,
+    "median_ksize": 7,
+    "log_polar": false,
+    "total_only": true,
+    "lmin_first": true
+  },
+  "normalizer": {
+    "mean": [
+      3.8135947860918633,
+      16.52465363638723
+    ],
+    "std": [
+      1.0099089739432956,
+      0.5469574739807955
+    ],
+    "eps": 1e-08
+  },
+  "actions": {
+    "0": "STOP",
+    "1": "FOCUS_NEG_COARSE",
+    "2": "FOCUS_NEG_FINE",
+    "3": "FOCUS_POS_FINE",
+    "4": "FOCUS_POS_COARSE",
+    "5": "STIGX_NEG_COARSE",
+    "6": "STIGX_NEG_FINE",
+    "7": "STIGX_POS_FINE",
+    "8": "STIGX_POS_COARSE",
+    "9": "STIGY_NEG_COARSE",
+    "10": "STIGY_NEG_FINE",
+    "11": "STIGY_POS_FINE",
+    "12": "STIGY_POS_COARSE"
+  },
+  "moves": {
+    "1": [
+      "Z",
+      -2
+    ],
+    "2": [
+      "Z",
+      -1
+    ],
+    "3": [
+      "Z",
+      1
+    ],
+    "4": [
+      "Z",
+      2
+    ],
+    "5": [
+      "X",
+      -2
+    ],
+    "6": [
+      "X",
+      -1
+    ],
+    "7": [
+      "X",
+      1
+    ],
+    "8": [
+      "X",
+      2
+    ],
+    "9": [
+      "Y",
+      -2
+    ],
+    "10": [
+      "Y",
+      -1
+    ],
+    "11": [
+      "Y",
+      1
+    ],
+    "12": [
+      "Y",
+      2
+    ]
+  },
+  "dac_per_index": {
+    "Z": 40.0,
+    "X": 60.0,
+    "Y": 60.0
+  },
+  "normalizer_input": "log_features",
+  "observation_layout": {
+    "format_version": 1,
+    "n_features": 2,
+    "feature_names": [
+      "steer_lmin_s2",
+      "polar_total"
+    ],
+    "n_actions": 13,
+    "plain_history": 5,
+    "plain_relative": true,
+    "plain_trend": false,
+    "plain_ratio": true,
+    "plain_no_filled": true,
+    "plain_no_neighbours": false,
+    "plain_no_history": false,
+    "plain_no_current": false,
+    "plain_no_zscore": false,
+    "plain_channels": null,
+    "observation_dim": 47,
+    "segments": {
+      "current": [
+        0,
+        4
+      ],
+      "neighbours": [
+        {
+          "direction": "-Z",
+          "visited": [
+            4,
+            5
+          ],
+          "features": [
+            5,
+            7
+          ]
+        },
+        {
+          "direction": "+Z",
+          "visited": [
+            7,
+            8
+          ],
+          "features": [
+            8,
+            10
+          ]
+        },
+        {
+          "direction": "-X",
+          "visited": [
+            10,
+            11
+          ],
+          "features": [
+            11,
+            13
+          ]
+        },
+        {
+          "direction": "+X",
+          "visited": [
+            13,
+            14
+          ],
+          "features": [
+            14,
+            16
+          ]
+        },
+        {
+          "direction": "-Y",
+          "visited": [
+            16,
+            17
+          ],
+          "features": [
+            17,
+            19
+          ]
+        },
+        {
+          "direction": "+Y",
+          "visited": [
+            19,
+            20
+          ],
+          "features": [
+            20,
+            22
+          ]
+        }
+      ],
+      "history_slots": [
+        {
+          "slot": 1,
+          "filled": [
+            22,
+            22
+          ],
+          "features": [
+            22,
+            24
+          ],
+          "offset_zxy": [
+            24,
+            27
+          ]
+        },
+        {
+          "slot": 2,
+          "filled": [
+            27,
+            27
+          ],
+          "features": [
+            27,
+            29
+          ],
+          "offset_zxy": [
+            29,
+            32
+          ]
+        },
+        {
+          "slot": 3,
+          "filled": [
+            32,
+            32
+          ],
+          "features": [
+            32,
+            34
+          ],
+          "offset_zxy": [
+            34,
+            37
+          ]
+        },
+        {
+          "slot": 4,
+          "filled": [
+            37,
+            37
+          ],
+          "features": [
+            37,
+            39
+          ],
+          "offset_zxy": [
+            39,
+            42
+          ]
+        },
+        {
+          "slot": 5,
+          "filled": [
+            42,
+            42
+          ],
+          "features": [
+            42,
+            44
+          ],
+          "offset_zxy": [
+            44,
+            47
+          ]
+        }
+      ]
+    }
+  },
+  "spatial_aug_trained_with": {
+    "contrast_sd": [
+      0.30837285619750726,
+      0.3020673405284949
+    ],
+    "noise_sd": [
+      0.03141323563530196,
+      0.027667270216779463
+    ]
+  }
+}

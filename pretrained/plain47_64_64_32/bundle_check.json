@@ -1,0 +1,6 @@
+{
+  "n_samples": 20000,
+  "action_agreement": 1.0,
+  "mismatches": 0,
+  "observation_dim": 47
+}

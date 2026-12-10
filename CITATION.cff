@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use SEM-FASTGym (code or dataset), please cite it as below."
+title: "SEM-FASTGym: Dataset and Reinforcement Learning Agent for Focus and Astigmatism Correction on Scanning Electron Microscope"
+type: software
+version: 1.0.0
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/zzy-kevin/SEM-FASTGym"
+url: "https://github.com/zzy-kevin/SEM-FASTGym"
+doi: "10.5281/zenodo.25042491"
+authors:
+  - family-names: Zhang
+    given-names: Kevin
+    affiliation: "Department of Materials Science and Engineering, University of Toronto"
+  - family-names: Ma
+    given-names: Magnus
+    affiliation: "Department of Materials Science and Engineering, University of Toronto"
+  - family-names: Menezes
+    given-names: Luke
+    affiliation: "Department of Materials Science and Engineering, University of Toronto"
+  - family-names: Liu
+    given-names: Yutong
+    affiliation: "Department of Materials Science and Engineering, University of Toronto; The Alliance for AI-Accelerated Materials Discovery (A3MD)"
+  - family-names: Zhu
+    given-names: Yin
+    affiliation: "Department of Materials Science and Engineering, University of Toronto; The Alliance for AI-Accelerated Materials Discovery (A3MD)"
+  - family-names: Stanko
+    given-names: Masha
+    affiliation: "Department of Materials Science and Engineering, University of Toronto"
+  - family-names: Wang
+    given-names: Zhi Yi
+    affiliation: "Department of Materials Science and Engineering, University of Toronto"
+  - family-names: Yu
+    given-names: Dian
+    affiliation: "Department of Materials Science and Engineering, University of Toronto"
+  - family-names: Howe
+    given-names: Jane
+    affiliation: "Department of Materials Science and Engineering, University of Toronto"
+  - family-names: Hattrick-Simpers
+    given-names: Jason
+    affiliation: "Department of Materials Science and Engineering, University of Toronto; Acceleration Consortium"
+keywords:
+  - scanning electron microscopy
+  - autofocus
+  - autostigmation
+  - reinforcement learning
+  - benchmark dataset
+  - self-driving laboratory
