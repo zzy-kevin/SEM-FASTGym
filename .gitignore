@@ -21,8 +21,8 @@ venv/
 env/
 
 # Dataset and generated outputs (download dataset from Zenodo DOI 10.5281/zenodo.25042491)
-data/
-outputs/
+/data/
+/outputs/
 
 # IDE and OS files
 .vscode/

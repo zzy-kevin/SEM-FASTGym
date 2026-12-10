@@ -59,6 +59,9 @@ dev = [
 [tool.setuptools.packages.find]
 include = ["sem_fastgym*", "baselines*"]
 
+[tool.setuptools.package-data]
+sem_fastgym = ["data/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

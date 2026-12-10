@@ -395,8 +395,44 @@ def inner_neighbour(images: GridImages, p) -> tuple[int, int, int]:
     return tuple(int(v - np.sign(v)) if a in outer else int(v) for a, v in enumerate(p))
 
 
+_BUNDLED_FITS_PATH = Path(__file__).resolve().parent / "data" / "oob_beam_fits_v1.json"
+_BUNDLED_FITS_CACHE: dict[str, dict] | None = None
+
+
+def load_bundled_fit(grid_id: str, expected_n_images: int | None = None) -> GridFit | None:
+    """Load pre-fitted Gaussian MTF parameters bundled for SEM-FASTGym V1.0 volumes."""
+    global _BUNDLED_FITS_CACHE
+    if _BUNDLED_FITS_CACHE is None:
+        if _BUNDLED_FITS_PATH.is_file():
+            payload = json.loads(_BUNDLED_FITS_PATH.read_text(encoding="utf-8"))
+            if int(payload.get("fit_version", -1)) == FIT_VERSION:
+                _BUNDLED_FITS_CACHE = dict(payload.get("fits", {}))
+            else:
+                _BUNDLED_FITS_CACHE = {}
+        else:
+            _BUNDLED_FITS_CACHE = {}
+    entry = _BUNDLED_FITS_CACHE.get(grid_id)
+    if entry is None:
+        return None
+    if expected_n_images is not None and int(entry["n_images"]) != int(expected_n_images):
+        return None
+    return GridFit(
+        theta=np.asarray(entry["theta"], dtype=np.float64),
+        h=int(entry["h"]),
+        noise=float(entry["noise"]),
+        nll=float(entry["nll"]),
+        nll_no_blur=float(entry["nll_no_blur"]),
+        n_images=int(entry["n_images"]),
+        exclude_outer=bool(entry["exclude_outer"]),
+    )
+
+
 def load_fit(images: GridImages, cache_dir: Path, exclude_outer: bool, progress=None) -> GridFit:
     """Load or fit-and-cache the beam model for one volume."""
+    if not exclude_outer:
+        bundled = load_bundled_fit(images.grid_id, expected_n_images=len(images._files) - 1)
+        if bundled is not None:
+            return bundled
     cache_dir.mkdir(parents=True, exist_ok=True)
     path = cache_dir / f"{images.grid_id}__{'inner' if exclude_outer else 'full'}.npz"
     fit = GridFit.from_npz(path) if path.is_file() else None

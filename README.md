@@ -31,6 +31,93 @@ For inference-only deployment (no PyTorch, Gymnasium, or Stable-Baselines3 neede
 pip install numpy opencv-python onnxruntime
 ```
 
+## Dataset Download
+
+Download and extract the dataset into `data/sem_fastgym_v1/` (see the [Zenodo record](https://doi.org/10.5281/zenodo.25042491) for full dataset details):
+
+```bash
+python scripts/download_dataset.py
+
+# Or from a manually downloaded archive
+python scripts/download_dataset.py --local-zip /path/to/SEM-FASTGym_v1.0.zip
+```
+
+## Using SEM-FASTGym as a Digital Twin / RL Environment
+
+Both `SEMSimulator` and `SEMFastGym` return raw `388 × 388` `uint8` micrographs by default.
+
+`open_world_margin` (default `2`, backed by pre-fitted beam parameters for all 40 V1.0 volumes) is an option to synthetically expand each real focus-stigmation volume beyond its recorded boundary using a fitted Gaussian MTF beam model, terminating episodes that step farther out as `left_area` (set `open_world_margin=None` for closed-world clamping). Note that this can artificially inflate the performance of some learned models if they learn to detect that the outer boundary micrographs are synthetically generated.
+
+### Offline Digital Twin (Any Algorithm: Classical, BO, CNN, VLM, etc.)
+
+```python
+from sem_fastgym import SEMSimulator
+
+sim = SEMSimulator("data/sem_fastgym_v1", volume_id="vol_01", max_steps=50)
+img = sim.reset()                         # (388, 388) uint8 start micrograph; rel_pos == (0, 0, 0)
+img, done, info = sim.step(dz=+1)         # +1 focus step; rel_pos == (1, 0, 0)
+img, done, info = sim.step(dx=-1)         # -1 stigmator X step; rel_pos == (1, -1, 0)
+img, done, info = sim.step(dy=+1)         # +1 stigmator Y step; rel_pos == (1, -1, 1)
+img, done, info = sim.move_to(0, -1, 1)   # jump to episode-relative lattice offset (rz, rx, ry)
+result = sim.stop()                       # EpisodeResult(outcome='success'|'wrong_stop'|..., steps=...)
+```
+
+Example plugging in a CNN that takes a micrograph and predicts one of 7 actions (`0 = STOP`, or `±1` step along `Z`, `X`, or `Y`):
+
+```python
+import numpy as np
+from sem_fastgym import SEMSimulator
+
+# Suppose cnn(img) outputs 7 logits for [STOP, -Z, +Z, -X, +X, -Y, +Y]
+MOVES = {1: (-1, 0, 0), 2: (1, 0, 0), 3: (0, -1, 0), 4: (0, 1, 0), 5: (0, 0, -1), 6: (0, 0, 1)}
+
+sim = SEMSimulator("data/sem_fastgym_v1", volume_id="vol_01", max_steps=50)
+img = sim.reset()
+done = False
+while not done:
+    logits = cnn(img)                                  # shape (7,)
+    probs = np.exp(logits - np.max(logits))
+    probs /= probs.sum()
+    action = int(np.argmax(probs))                     # or sample from probs
+    if action == 0:
+        result = sim.stop()
+        break
+    img, done, info = sim.step(*MOVES[action])
+else:
+    result = sim.result
+print(result.outcome, result.steps, result.final_distance)
+```
+
+### Gymnasium Environment (Train Any RL Model)
+
+```python
+import gymnasium as gym
+import sem_fastgym  # registers "SEM-FASTGym-v1"
+
+# Default: (388, 388, 1) uint8 image Box (SB3 CnnPolicy ready), discrete13 actions, open_world_margin=2
+env = gym.make("SEM-FASTGym-v1", dataset_root="data/sem_fastgym_v1")
+
+# Or pass custom feature/reward hooks or continuous delta_box actions (for SAC/TD3)
+env = sem_fastgym.SEMFastGym(
+    "data/sem_fastgym_v1",
+    obs_fn=my_feature_extractor,   # optional: replace raw images with your own features
+    action_mode="delta_box",       # optional: continuous [-1, 1]^4 -> (dz, dx, dy, stop)
+)
+```
+
+### Benchmark Your Own Controller
+
+```python
+from sem_fastgym import evaluate_controller
+
+def my_controller(sim):
+    # Use sim.image, sim.step(dz, dx, dy), sim.move_to(rz, rx, ry), or sim.acquire(rz, rx, ry)
+    sim.stop()
+
+summary = evaluate_controller(my_controller, "data/sem_fastgym_v1", fold=0, max_steps=50)
+print(summary["exact_success"], summary["mean_steps"], summary["failure_distance"])
+```
+
 ## Pretrained ONNX Policy
 
 The pretrained ONNX policy in [`pretrained/plain47_64_64_32/`](pretrained/plain47_64_64_32/) was trained on the SEM-FASTGym V1.0 dataset collected on a Hitachi SU7000 SEM. Verify inference offline with:
@@ -57,17 +144,6 @@ final_z, final_sx, final_sy = run_rl_pipeline(
     stats=stats,
 )
 print(stats)
-```
-
-## Dataset Download
-
-Download and extract the dataset into `data/sem_fastgym_v1/` (see the [Zenodo record](https://doi.org/10.5281/zenodo.25042491) for full dataset details):
-
-```bash
-python scripts/download_dataset.py
-
-# Or from a manually downloaded archive
-python scripts/download_dataset.py --local-zip /path/to/SEM-FASTGym_v1.0.zip
 ```
 
 ## Reproducing the Paper
@@ -106,7 +182,7 @@ python -m baselines.rl_reeval --budget 25 --workers 5
 
 ```text
 SEM-FASTGym/
-├── sem_fastgym/   # Gymnasium environment, features, OOB MTF model, PPO agent
+├── sem_fastgym/   # SEMSimulator digital twin, SEMFastGym Gym env, benchmark helper, paper PPO agent
 ├── baselines/     # Paper baselines and open-world evaluation harness
 ├── configs/       # 5-fold split (folds_cv5.json) and training configs
 ├── pretrained/    # Pretrained all-40 ONNX policy bundle (plain47_64_64_32)
