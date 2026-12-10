@@ -4,9 +4,10 @@ Drives focus and stigmation with the exported 47-D ``plain47`` ``[64, 64, 32]``
 PPO policy using only ``numpy``, ``opencv-python``, and ``onnxruntime`` (no
 PyTorch, Gymnasium, or Stable-Baselines3 required at inference time).
 
-To connect any microscope (Hitachi, ZEISS, Thermo Fisher, JEOL, etc.) or an
-offline simulator, pass an object implementing :class:`SEMInterface` and an
-image acquisition callback ``grab_image_fn(roi_coords) -> np.ndarray`` to
+To connect a microscope controller or an offline simulator (the bundled ONNX
+policy was trained on the SEM-FASTGym V1.0 dataset collected on a Hitachi
+SU7000 SEM), pass an object implementing :class:`SEMInterface` and an image
+acquisition callback ``grab_image_fn(roi_coords) -> np.ndarray`` to
 :func:`run_rl_pipeline`.
 
 Run offline self-check without microscope hardware::

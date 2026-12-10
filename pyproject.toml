@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sem-fastgym"
 version = "1.0.0"
-description = "SEM-FASTGym: Offline Gymnasium environment, benchmark baselines, and RL agent for SEM focus and astigmatism correction"
+description = "SEM-FASTGym (Focus and Astigmation Gym): offline Gymnasium RL environment and agent for SEM focus and stigmation correction"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
